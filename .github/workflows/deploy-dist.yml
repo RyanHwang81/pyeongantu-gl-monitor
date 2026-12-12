@@ -34,6 +34,7 @@ jobs:
           cp dist/index.html dist/en.html dist/gl_data.json dist-public/
           if [ -f dist/daily_data.json ]; then cp dist/daily_data.json dist-public/; fi  # 일간 레이더도 함께 유지
           if [ -f dist/thermo_data.json ]; then cp dist/thermo_data.json dist-public/; fi  # 매매 온도도 함께 유지
+          if [ -f dist/narrative.json ]; then if grep -qiE '네이버|naver|야후|yahoo|유튜브|youtube|youtu\.be|텔레그램|telegram|t\.me/|발언원장|https?://' dist/narrative.json; then echo "narrative.json에 금칙어가 있어 게시에서 제외"; else cp dist/narrative.json dist-public/; fi; fi  # 내러티브 차트(앱용, signalflow 변환)
 
       - uses: actions/upload-pages-artifact@v3
         with:
